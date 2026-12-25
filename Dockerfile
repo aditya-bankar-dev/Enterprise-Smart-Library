@@ -3,11 +3,12 @@ FROM python:3.12-slim
 WORKDIR /app
 
 COPY requirements.txt .
-
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/ ./app/
+COPY database/ ./database/
+COPY run.py .
 
 EXPOSE 5000
 
-CMD ["python", "app/app.py"]
+CMD ["python", "run.py"]

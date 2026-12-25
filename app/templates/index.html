@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>📚 Smart Library</h2>
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#books">Book Catalog</a>
+            <a href="#borrow">Borrow Book</a>
+            <a href="#return">Return Book</a>
+            <a href="#users">User Management</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Library Dashboard</h1>
+            <p>Welcome to Enterprise Smart Library Management System</p>
+        </header>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Total Books</h3>
+                <p id="totalBooks">Loading...</p>
+            </div>
+            <div class="card">
+                <h3>Available Books</h3>
+                <p id="availableBooks">Loading...</p>
+            </div>
+            <div class="card">
+                <h3>Library Status</h3>
+                <p id="status">Checking...</p>
+            </div>
+        </section>
+
+        <section id="books" class="panel">
+            <h2>Book Catalog</h2>
+            <input type="text" id="searchInput" placeholder="Search books...">
+            <button onclick="loadBooks()">Search</button>
+            <div id="bookList">Loading books...</div>
+        </section>
+
+        <footer>
+            Enterprise Smart Library Management System
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
