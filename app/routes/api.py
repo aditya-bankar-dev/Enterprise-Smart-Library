@@ -78,3 +78,16 @@ def return_book():
         return jsonify(loan)
     except (ValueError, KeyError, TypeError) as error:
         return jsonify({"error": str(error)}), 400
+@api_bp.route("/borrow/history", methods=["GET"])
+def borrow_history():
+    try:
+        user_id = request.args.get("user_id")
+        history = LibraryService.get_borrow_history(user_id)
+
+        return jsonify({
+            "total_records": len(history),
+            "history": history
+        }), 200
+
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 404

@@ -130,3 +130,15 @@ class LibraryService:
         db.users[loan["user_id"]]["active_loans"] -= 1
 
         return loan
+
+    @staticmethod
+    def get_borrow_history(user_id=None):
+        if user_id:
+            LibraryService.get_user(user_id)
+
+            return [
+                loan for loan in db.loans
+                if loan["user_id"] == user_id
+            ]
+
+        return db.loans
